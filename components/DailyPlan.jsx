@@ -63,22 +63,22 @@ export default function DailyPlan({ state, setState, withProj }) {
 
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border p-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+      <div className="rounded-xl border border-line bg-white text-navy p-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <label className="flex items-center gap-2">
           Hours/day
           <input type="number" min="1" max="16" step="0.5" value={perDay}
             onChange={(e) => setState((s) => ({ ...s, _hpd: Number(e.target.value) }))}
-            className="w-16 border rounded px-2 py-1" />
+            className="w-16 border border-line rounded px-2 py-1 bg-white text-navy" />
         </label>
         <span>{Math.round(total)} hrs left</span>
         <span>{days.length} days</span>
         {days.length > 0 && <span>Finish: <b>{fmt(addDays(days.length - 1))}</b></span>}
       </div>
 
-      {days.length === 0 && <p className="text-sm">Everything is done. 🎉</p>}
+      {days.length === 0 && <p className="text-sm text-white">Everything is done. 🎉</p>}
 
       {visible.map((d, i) => (
-        <div key={i} className={`rounded-xl border ${i === 0 ? 'border-emerald-400 bg-emerald-50/40' : ''}`}>
+        <div key={i} className={`rounded-xl border bg-white text-navy ${i === 0 ? 'border-emerald-500 ring-2 ring-emerald-300' : 'border-line'}`}>
           <div className="flex justify-between px-3 py-2 text-sm font-semibold border-b">
             <span>{i === 0 ? 'Today' : `Day ${i + 1}`} · {fmt(addDays(i))}</span>
             <span className="text-xs font-normal text-slate-500">{d.used.toFixed(1)}h</span>
@@ -105,7 +105,7 @@ export default function DailyPlan({ state, setState, withProj }) {
       ))}
 
       {days.length > 14 && (
-        <button onClick={() => setShowAll((v) => !v)} className="text-sm underline">
+        <button onClick={() => setShowAll((v) => !v)} className="text-sm underline text-white">
           {showAll ? 'Show fewer days' : `Show all ${days.length} days`}
         </button>
       )}

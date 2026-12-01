@@ -109,7 +109,7 @@ export default function SkillPlanner() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 space-y-4">
-      <div className="rounded-xl border p-4 space-y-3">
+      <div className="rounded-xl border border-line bg-white text-navy p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-xl font-bold">Skill Planner · 365 Data Science</h1>
           <button onClick={unlock} className="text-xs px-3 py-1 rounded-md border hover:bg-slate-100">
@@ -136,7 +136,7 @@ export default function SkillPlanner() {
       <div className="flex gap-2">
         {['plan', 'courses'].map((t) => (
           <button key={t} onClick={() => setTab(t)}
-            className={`px-3 py-1 rounded-md border text-sm ${tab === t ? 'bg-slate-900 text-white' : ''}`}>
+            className={`px-3 py-1 rounded-md border text-sm ${tab === t ? 'bg-navy text-white border-navy' : 'bg-white text-navy border-line'}`}>
             {t === 'plan' ? 'Daily Plan' : 'All Courses'}
           </button>
         ))}
@@ -148,7 +148,7 @@ export default function SkillPlanner() {
         const p = stats.per[g.id];
         const isOpen = !!open[g.id];
         return (
-          <div key={g.id} className="rounded-xl border">
+          <div key={g.id} className="rounded-xl border border-line bg-white text-navy">
             <button className="w-full flex items-center justify-between p-3 text-left"
               onClick={() => setOpen((o) => ({ ...o, [g.id]: !o[g.id] }))}>
               <span className="font-semibold">{g.title}</span>
